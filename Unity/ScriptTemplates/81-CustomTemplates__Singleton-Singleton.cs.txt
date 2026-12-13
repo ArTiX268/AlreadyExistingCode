@@ -1,0 +1,39 @@
+using UnityEngine;
+
+namespace Com.IsartDigital.Rush
+{
+    public class #SCRIPTNAME# : MonoBehaviour
+    {
+        private static #SCRIPTNAME# instance;
+        public static #SCRIPTNAME# Instance
+        {
+            get
+            {
+                if (instance == null)
+                {
+                    Debug.Log($"No instance of {nameof(#SCRIPTNAME#)} exists. Creating one.");
+                    instance = new GameObject(nameof(#SCRIPTNAME#), typeof(#SCRIPTNAME#)).GetComponent<#SCRIPTNAME#>();
+                }
+
+                return instance;
+            }
+        }
+
+        private void Awake()
+        {
+            if (instance != null)
+            {
+                Debug.LogWarning($"Instance of {nameof(#SCRIPTNAME#)} already exists.");
+                Destroy(gameObject);
+                return;
+            }
+
+            instance = this;
+        }
+
+        private void OnDestroy()
+        {
+            instance = null;
+        }
+    }
+}
