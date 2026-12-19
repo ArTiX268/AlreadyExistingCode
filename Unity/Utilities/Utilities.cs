@@ -204,6 +204,18 @@ namespace ArTiX.Utils
         {
             return (angle + 180) % 360 - 180;
         }
+
+        /// <summary>
+        /// https://www.youtube.com/watch?v=yGhfUcPjXuE Time code : 19:10
+        /// </summary>
+        /// <param name="lerpSpeed"></param>
+        /// <param name="deltaTime"></param>
+        /// <param name="inValue">Must be between 0 & 1</param>
+        /// <returns></returns>
+        public static float GetRecursiveLerpBlendWithDeltaTime(float lerpSpeed, float deltaTime)
+        {
+            return 1 - Mathf.Pow(0.5f, deltaTime * lerpSpeed);
+        }
     }
 
     #endregion
@@ -428,6 +440,22 @@ namespace ArTiX.Utils
         /// </summary>
         /// <returns>A vector normal to this vector.</returns>
         public static Vector2 Normal(this Vector3 vec) => new Vector2(-vec.y, vec.x);
+
+        public static Vector3 ClampMagnitude(this Vector3 vec, float minMagnitude, float maxMagnitude)
+        {
+            if (vec.magnitude < minMagnitude) vec = vec.normalized * minMagnitude;
+            else if (vec.magnitude > maxMagnitude) vec = vec.normalized * maxMagnitude;
+
+            return vec;
+        }
+
+        public static Vector2 ClampMagnitude(this Vector2 vec, float minMagnitude, float maxMagnitude)
+        {
+            if (vec.magnitude < minMagnitude) vec = vec.normalized * minMagnitude;
+            else if (vec.magnitude > maxMagnitude) vec = vec.normalized * maxMagnitude;
+
+            return vec;
+        }
     }
 
     public static class CameraExtension
